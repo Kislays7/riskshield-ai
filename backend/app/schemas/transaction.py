@@ -68,3 +68,27 @@ class RiskAnalysis(BaseModel):
 
 class ReviewStatusUpdate(BaseModel):
     status: ReviewStatus
+
+
+class InvestigationEvidence(BaseModel):
+    category: str
+    severity: Literal["low", "medium", "high"]
+    detail: str
+
+
+class Investigation(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+    transaction_id: str
+    risk_level: RiskLevel
+    risk_score: int
+    fraud_probability: float
+    status: ReviewStatus
+    model_name: str
+    decision_threshold: float
+    engine: Literal["local_evidence", "openai"]
+    summary: str
+    key_findings: list[str]
+    recommended_action: Literal["APPROVE", "REVIEW", "HOLD"]
+    confidence: Literal["LOW", "MEDIUM", "HIGH"]
+    evidence: list[InvestigationEvidence]
+    ai_generated: bool

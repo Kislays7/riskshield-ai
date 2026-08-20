@@ -32,7 +32,7 @@ def test_model_loads_and_predicts() -> None:
 
 def test_risk_score_and_level_conversion() -> None:
     assert probability_to_risk_score(0.876) == 88
-    assert risk_level_from_score(30) == "low"
-    assert risk_level_from_score(31) == "medium"
-    assert risk_level_from_score(71) == "high"
+    assert risk_level_from_score(29) == "low"
+    assert risk_level_from_score(30) == "medium"
+    assert risk_level_from_score(70) == "high"
     assert risk_level_from_score(70, low_threshold=25, medium_threshold=60) == "high"

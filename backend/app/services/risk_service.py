@@ -40,7 +40,7 @@ class RiskService:
         candidates: list[tuple[str, str]] = []
         amount_ratio = transaction.amount / max(transaction.average_transaction_amount, 1)
         if amount_ratio > 1.8:
-            candidates.append(("amount", f"Amount is {amount_ratio:.1f}× the user's historical average."))
+            candidates.append(("amount", f"Amount is {amount_ratio:.1f}x the user's historical average."))
         if transaction.device_change:
             candidates.append(("device_change", "Device change detected."))
         if transaction.location_change:

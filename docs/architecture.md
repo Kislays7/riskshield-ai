@@ -1,5 +1,26 @@
-# Initial architecture
+# RiskShield AI architecture
 
-The frontend communicates with the FastAPI backend through REST. The backend keeps API routes, schemas, services, and configuration separate so the in-memory development repository can later be replaced with SQLite or PostgreSQL without changing API consumers.
+```text
+┌───────────────────────────────────────────────────────────────────┐
+│ React + Vite                                                      │
+│ Command center · simulator · review queue · investigation panel  │
+└───────────────────────────────┬───────────────────────────────────┘
+                                │ REST / JSON
+┌───────────────────────────────▼───────────────────────────────────┐
+│ FastAPI routes                                                     │
+│ transactions · risk analysis · reviews · investigation             │
+└─────────────┬───────────────────────────────┬─────────────────────┘
+              │                               │
+┌─────────────▼─────────────┐   ┌─────────────▼────────────────────┐
+│ Risk service              │   │ Transaction service              │
+│ persisted sklearn pipeline│   │ repository interface             │
+│ deterministic explanations│   │ SQLiteTransactionRepository      │
+└─────────────┬─────────────┘   └─────────────┬────────────────────┘
+              │                               │
+┌─────────────▼─────────────┐   ┌─────────────▼────────────────────┐
+│ Local investigation engine│   │ SQLite                           │
+│ evidence categories       │   │ durable transaction/status data  │
+└───────────────────────────┘   └──────────────────────────────────┘
+```
 
-Risk scoring is a deterministic development baseline. The ML package is isolated from the API and will eventually publish a model artifact consumed by a prediction adapter. The AI investigation service should be implemented behind a provider interface so it can be connected to an LLM without exposing credentials to the frontend.
+The model pipeline is trained separately in `ml/`, saved as a local artifact, and loaded by the backend. The frontend never receives model artifacts, credentials, or secrets. The repository interface isolates SQLite-specific code so a PostgreSQL implementation can replace it without changing routes or services.

@@ -51,3 +51,13 @@ def test_review_queue_status_update_and_persistence() -> None:
     assert updated.json()["status"] == "RESOLVED"
     persisted = client.get(f"/api/v1/transactions/{transaction_id}")
     assert persisted.json()["status"] == "RESOLVED"
+
+
+def test_local_investigation_response() -> None:
+    transaction_id = client.get("/api/v1/transactions").json()[0]["transaction_id"]
+    response = client.get(f"/api/v1/transactions/{transaction_id}/investigation")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["engine"] == "local_evidence"
+    assert body["ai_generated"] is False
+    assert body["evidence"]

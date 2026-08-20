@@ -32,3 +32,10 @@ export interface Transaction {
   model_name: string;
   decision_threshold: number;
 }
+
+export interface Investigation {
+  transaction_id: string; risk_level: RiskLevel; risk_score: number; fraud_probability: number; status: ReviewStatus;
+  model_name: string; decision_threshold: number; engine: "local_evidence" | "openai"; summary: string;
+  key_findings: string[]; recommended_action: "APPROVE" | "REVIEW" | "HOLD"; confidence: "LOW" | "MEDIUM" | "HIGH";
+  evidence: { category: string; severity: RiskLevel; detail: string }[]; ai_generated: boolean;
+}

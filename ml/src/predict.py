@@ -19,7 +19,7 @@ def probability_to_risk_score(probability: float) -> int:
     return max(0, min(100, round(probability * 100)))
 
 
-def risk_level_from_score(score: int, low_threshold: int = 30, medium_threshold: int = 70) -> str:
+def risk_level_from_score(score: int, low_threshold: int = 29, medium_threshold: int = 69) -> str:
     if score <= low_threshold:
         return "low"
     if score <= medium_threshold:
